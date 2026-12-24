@@ -8,26 +8,28 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <h1>Stock Simulator</h1>
-    <div class="summary">
+    <section class="summary" aria-label="Portfolio summary">
       <p><strong>Cash:</strong> <span id="cash">₹100000.00</span></p>
-      <p><strong>Total Value:</strong> <span id="value">₹NaN</span></p>
-    </div>
-
-    <div id="stocks"></div>
-
-    <div class="chart-section">
+      <p><strong>Total Value:</strong> <span id="value">₹100000.00</span></p>
+      <p id="market-status" role="status">Waiting for market data…</p>
+    </section>
+    <section id="stocks" aria-label="Available stocks"></section>
+    <section class="chart-section">
       <h2>Stock History</h2>
+      <label for="chart-stock">Choose stock</label>
       <select id="chart-stock">
         <option value="AAPL">AAPL</option>
         <option value="MSFT">MSFT</option>
         <option value="TSLA">TSLA</option>
       </select>
-      <canvas id="stockChart" width="400" height="200"></canvas>
-    </div>
-  </div>
-
+      <p id="chart-status" role="status">Chart data not loaded.</p>
+      <div style="position:relative; min-height:280px">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </section>
+  </main>
   <script src="script.js"></script>
   <script src="chart.js"></script>
 </body>
